@@ -1,7 +1,9 @@
-cmake_minimum_required(VERSION 3.12)
-project(mysock VERSION 1.0.0)
+cmake_minimum_required(VERSION 3.16)
+project(MyProject)
 
-find_package(sockpp REQUIRED)
+add_subdirectory(tcp_client)
 
-add_executable(mysock mysock.cpp)
-target_link_libraries(mysock Sockpp::sockpp)
+add_executable(my_app test_in.cpp)
+
+# Линкуем нашу библиотеку
+target_link_libraries(my_app PUBLIC mymodule)
