@@ -1,0 +1,20 @@
+@startuml
+
+actor FORTE
+
+actor USER
+
+rectangle FORTE_sender{
+  (Отправить содержимое fboot файла) as send_fboot
+  (Установить соединение с FORTE) as connect_to_forte
+}
+
+USER -> connect_to_forte
+connect_to_forte -> FORTE
+send_fboot -> FORTE
+FORTE --> (Развернуть проект из fboot) 
+USER -> (Искажение файлов через zzuf)
+(Искажение файлов через zzuf) -> send_fboot
+FORTE -> (Падение из-за искажённых данных)
+
+@enduml
