@@ -12,13 +12,17 @@ void Forte_sender::send_xml_line(string xml)
 {
   size_t end_name_index = xml.find(';');
   string resource_name = xml.substr(0, end_name_index);
-  package pack(resource_name, xml.substr(end_name_index + 1, xml.length()));
+  package pack(resource_name, xml.substr(end_name_index + 1 /*, xml.length()*/));
   this->send_message(pack.get_str_package());
 }
 
 void Forte_sender::send_xml_file(string filename)
 {
-  ifstream file(filename);
+  ifstream file("../" + filename);
+  if (!file)
+  {
+    cout << "WTF\n";
+  }
   string input_str;
   cout << "upcall\n";
   while (getline(file, input_str))
