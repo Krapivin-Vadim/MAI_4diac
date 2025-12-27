@@ -1,16 +1,15 @@
 #pragma once
-
 #include <string>
+#include <vector>
+using namespace std;
 
 class package
 {
-private:
-  std::string resource_name;
-  std::string xml_string;
+  const unsigned int MAX_LINE_LEN = 255;
+  string resource_name;
+  string xml_string;
 
 public:
-  package(std::string resource_name, std::string xml_string);
-
-  // ⬇ уже есть, просто проверь сигнатуру
-  std::string get_str_package();
+  package(string resource_name, string xml_string);
+  string get_str_package();
 };
