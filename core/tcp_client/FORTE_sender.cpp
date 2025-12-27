@@ -11,15 +11,9 @@ Forte_sender::Forte_sender(std::string ip_addr, int port)
 
 void Forte_sender::send_xml_line(std::string xml)
 {
-  size_t sep = xml.find(';');
-  if (sep == std::string::npos)
-    throw std::runtime_error("invalid xml line format");
-
-  std::string resource_name = xml.substr(0, sep);
-  std::string xml_body = xml.substr(sep + 1);
-
-  package pack(resource_name, xml_body);
-
+  size_t end_name_index = xml.find(';');
+  string resource_name = xml.substr(0, end_name_index);
+  package pack(resource_name, xml);
   this->send_message(pack.get_str_package());
 
   // ЖДЁМ ОТВЕТ (FIFO, как в TS)
@@ -30,14 +24,10 @@ void Forte_sender::send_xml_line(std::string xml)
 
 void Forte_sender::send_xml_file(std::string filename)
 {
-  std::ifstream file(filename);
-  if (!file)
-    throw std::runtime_error("cannot open file");
-
-  std::string line;
-  while (std::getline(file, line))
+  ifstream file(filename);
+  string input_str;
+  while (getline(file, input_str))
   {
-    if (!line.empty())
-      send_xml_line(line);
+    this->send_xml_line(input_str);
   }
 }

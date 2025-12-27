@@ -1,10 +1,6 @@
 #include "tcp_client.h"
 #include "ConnException.h"
-#include <iostream>
-#include <vector>
-#include <cstring>
-
-#define BUFFER_SIZE 1024
+#include <cstdlib>
 
 tcp_client::tcp_client(std::string ip_addr, int port)
     : ip_addr(ip_addr), port(port)
