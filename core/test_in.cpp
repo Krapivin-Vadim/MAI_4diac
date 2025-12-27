@@ -5,11 +5,10 @@
 using namespace std;
 int main()
 {
-  string filename("testfile.fboot");
   Forte_sender sender("localhost", 61499);
-  cout << "start\n";
-  sender.connect();
-  cout << "connected\n";
-  sender.send_xml_line("EMB_RES;<Request ID=\" 3 \" Action=\" CREATE \"><FB Name=\" STRING2STRING \" Type=\" STRING2STRING \" /></Request>");
-  cout << "sent\n";
+  std::cout << "connected\n";
+
+  sender.send_xml_file("testfile.fboot");
+
+  std::cout << "sent\n";
 }
